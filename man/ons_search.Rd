@@ -28,9 +28,3 @@ A data.frame.
 \description{
 Search for a Dataset
 }
-\examples{
-\donttest{
-ons_dim("cpih01")
-ons_search("cpih01", name = "aggregate", query = "cpih1dim1A0")
-}
-}

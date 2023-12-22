@@ -16,18 +16,10 @@
 #' @return A data.frame.
 #'
 #' @export
-#' @examples
-#' \donttest{
-#' ons_dim("cpih01")
-#' ons_search("cpih01", name = "aggregate", query = "cpih1dim1A0")
-#' }
 ons_search <- function(id, edition = NULL, version = NULL, name = NULL, query = NULL) {
   assert_valid_id(id)
-  edition <- edition %||% ons_latest_edition(id)
-  version <- version %||% ons_latest_version(id)
-  if (is.null(edition) || is.null(version)) {
-    stop("You must specify an `edition` and `version`.", call. = FALSE)
-  }
+  edition <- edition %||% ons_latest_edition(id) %||% return(invisible(NULL))
+  version <- version %||% ons_latest_version(id) %||% return(invisible(NULL))
 
   base <- build_base_request(
     `dimension-search` = EMPTY, datasets = id, editions = edition,
