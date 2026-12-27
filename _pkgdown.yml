@@ -2,8 +2,8 @@ title: onsr
 url: https://kvasilopoulos.github.io/onsr
 
 template:
-  params:
-    bootswatch: cosmo
+  bootstrap: 5
+  bootswatch: cosmo
 
 authors:
   Kostas Vasilopoulos:
@@ -41,24 +41,6 @@ reference:
       - ons_browse_qmi
 
 navbar:
-  type: default
   structure:
-    left:
-    - home
-    - reference
-    right:
-    - news
-    - github
-  components:
-    home:
-      icon: fa-home fa-lg
-      href: index.html
-    reference:
-      text: Reference
-      href: reference/index.html
-    news:
-      text: News
-      href: news/index.html
-    github:
-      icon: fa-github fa-lg
-      href: https://github.com/kvasilopoulos/onsr
+    left: [reference, news]
+    right: [search, github]
