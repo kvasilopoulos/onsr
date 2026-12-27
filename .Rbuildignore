@@ -10,3 +10,7 @@
 ^data-raw$
 ^CRAN-RELEASE$
 ^CRAN-SUBMISSION$
+^tasks$
+^CLAUDE\.md$
+^wiki$
+^knowledge$
