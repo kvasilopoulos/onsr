@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/kvasilopoulos/onsr/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/kvasilopoulos/onsr/blob/main/DESCRIPTION)
 
 Vasilopoulos K (2026). *onsr: Client for the 'ONS' API*. R package
 version 1.0.3, <https://kvasilopoulos.github.io/onsr/>.
