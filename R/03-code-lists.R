@@ -27,10 +27,9 @@
 #'
 ons_codelists <- function() {
   req <- build_base_request(`code-lists` = EMPTY)
-  res <- make_request(req, limit = 80)
-  res %||% return(invisible(NULL))
-  raw <- process_response(res)
-  raw$items$links$self$id
+  items <- get_items(req)
+  items %||% return(invisible(NULL))
+  items$links$self$id
 }
 
 assert_valid_codeid <- function(id) {
@@ -62,10 +61,9 @@ ons_codelist <- function(code_id = NULL) {
 ons_codelist_editions <- function(code_id = NULL) {
   assert_valid_codeid(code_id)
   req <- build_base_request(`code-lists` = code_id, editions = EMPTY)
-  res <- make_request(req)
-  res %||% return(invisible(NULL))
-  raw <- process_response(res)
-  raw$items
+  items <- get_items(req)
+  items %||% return(invisible(NULL))
+  items
 }
 
 assert_valid_edition <- function(code_id, edition) {
@@ -122,10 +120,9 @@ ons_codes <- function(code_id = NULL, edition = NULL) {
   assert_valid_codeid(code_id)
   assert_valid_edition(code_id, edition)
   req <- build_base_request(`code-lists` = code_id,  editions = edition, codes = EMPTY)
-  res <- make_request(req)
-  res %||% return(invisible(NULL))
-  raw <- process_response(res)
-  raw$items
+  items <- get_items(req)
+  items %||% return(invisible(NULL))
+  items
 }
 
 assert_valid_code <- function(code_id, edition, code) {
@@ -158,10 +155,9 @@ ons_code_dataset <- function(code_id = NULL, edition = NULL, code = NULL) {
   assert_valid_edition(code_id, edition)
   assert_valid_code(code_id, edition, code)
   req <- build_base_request(`code-lists` = code_id, editions = edition, codes = code, datasets = EMPTY)
-  res <- make_request(req)
-  res %||% return(invisible(NULL))
-  raw <- process_response(res)
-  raw$items
+  items <- get_items(req)
+  items %||% return(invisible(NULL))
+  items
 }
 
 

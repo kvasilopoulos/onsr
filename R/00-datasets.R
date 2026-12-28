@@ -22,10 +22,9 @@
 #' }
 ons_datasets <- function() {
   req <- build_base_request(datasets = EMPTY)
-  res <- make_request(req, limit = 60)
-  res %||% return(invisible(NULL))
-  raw <- process_response(res)
-  tbl <- as_tibble(raw$items)
+  items <- get_items(req)
+  items %||% return(invisible(NULL))
+  tbl <- as_tibble(items)
   tbl$links <- as_tibble(tbl$links)
   tbl$qmi <- as_tibble(tbl$qmi)
   tbl
@@ -75,10 +74,9 @@ ons_desc <- function(id = NULL) {
 
 ons_editions <- function(id = NULL) {
   req <- build_base_request(datasets = id, editions = EMPTY)
-  res <- make_request(req)
-  res %||% return(invisible(NULL))
-  raw <- process_response(res)
-  raw$items$edition
+  items <- get_items(req)
+  items %||% return(invisible(NULL))
+  items$edition
 }
 
 #' Latest info on ONS Datasets
