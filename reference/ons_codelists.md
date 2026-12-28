@@ -81,6 +81,8 @@ ons_codelists()
 #> [75] "week-number"                     "wellbeing-estimate"             
 #> [77] "welsh-household-composition"     "working-pattern"                
 #> [79] "workplace-or-residence"          "years-quarters-months"          
+#> [81] "yyyy"                            "yyyy-qq"                        
+#> [83] "yyyy-to-yyyy-yy"                 "yyyy-yy"                        
 ons_codelist(code_id = "quarter")
 #> $links
 #> $links$self

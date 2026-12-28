@@ -2,6 +2,14 @@
 
 ## onsr (development version)
 
+- List functions now return every record.
+  [`ons_datasets()`](https://kvasilopoulos.github.io/onsr/reference/ons_datasets.md)
+  stopped at 60 datasets,
+  [`ons_codelists()`](https://kvasilopoulos.github.io/onsr/reference/ons_codelists.md)
+  at 80 code lists and
+  [`ons_codes()`](https://kvasilopoulos.github.io/onsr/reference/ons_codes.md)
+  at 20 codes, so valid ids and codes were rejected.
+
 ## onsr 1.0.1
 
 CRAN release: 2022-01-21
