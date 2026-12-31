@@ -111,6 +111,8 @@ build_request_obs <- function(id, ...) {
 #' `[numeric(1): NULL]` Number of records to return. By default is `NULL`, which
 #' means that the defaults of the ONS API are used. You can set it to a number
 #' to request more (or less) records, and also to `Inf` to request all records.
+#' The API returns at most 1000 records per request, so a larger `limit` is
+#' read in pages.
 #'
 #' @param offset
 #'
@@ -153,6 +155,11 @@ ons_dim_opts <- function(id = NULL, edition = NULL, version = NULL, dimension = 
   }
   req <- build_request(id, edition, version)
   req <- extend_request_dots(req, dimensions = dimension, options = EMPTY)
+  if (!is.null(limit) && limit > 1000) {
+    items <- get_items(req, limit = limit, offset = offset %||% 0)
+    items %||% return(invisible(NULL))
+    return(items$option)
+  }
   res <- make_request(req, offset = offset, limit = limit)
   res %||% return(invisible(NULL))
   raw <- process_response(res)

@@ -35,7 +35,9 @@ becoming available.}
 
 \item{limit}{\verb{[numeric(1): NULL]} Number of records to return. By default is \code{NULL}, which
 means that the defaults of the ONS API are used. You can set it to a number
-to request more (or less) records, and also to \code{Inf} to request all records.}
+to request more (or less) records, and also to \code{Inf} to request all records.
+The API returns at most 1000 records per request, so a larger \code{limit} is
+read in pages.}
 
 \item{offset}{\verb{[numeric(1): NULL]} The position in the dataset of a particular record.
 By specifying \code{offset} , you retrieve a subset of records starting with

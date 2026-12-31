@@ -86,17 +86,18 @@ make_request <- function(query, limit = NULL, offset = NULL, ...) {
 }
 
 # The API returns one page of a list (1000 records at most), so keep reading
-# until `total_count` is reached. Returns the items, or NULL if a request fails.
-get_items <- function(query) {
+# until `total_count` (or `limit` records from `offset`) is reached. Returns the
+# items, or NULL if a request fails.
+get_items <- function(query, limit = Inf, offset = 0) {
   pages <- list()
-  offset <- 0
+  end <- offset + limit
   repeat {
-    res <- make_request(query, limit = 1000, offset = offset)
+    res <- make_request(query, limit = min(end - offset, 1000), offset = offset)
     res %||% return(invisible(NULL))
     raw <- process_response(res)
     pages <- c(pages, list(raw$items))
     offset <- offset + NROW(raw$items)
-    if (NROW(raw$items) == 0 || offset >= raw$total_count) break
+    if (NROW(raw$items) == 0 || offset >= min(end, raw$total_count)) break
   }
   if (length(pages) == 1) pages[[1]] else jsonlite::rbind_pages(pages)
 }
