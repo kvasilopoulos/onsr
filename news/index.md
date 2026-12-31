@@ -10,6 +10,9 @@
   [`ons_codes()`](https://kvasilopoulos.github.io/onsr/reference/ons_codes.md)
   at 20 codes, so valid ids and codes were rejected.
 
+- `ons_dim_opts(limit = Inf)` and any `limit` above 1000 now return the
+  options instead of failing with HTTP 400 Bad Request.
+
 ## onsr 1.0.1
 
 CRAN release: 2022-01-21

@@ -33,7 +33,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="onsr-development-version">onsr (development version)<a class="anchor" aria-label="anchor" href="#onsr-development-version"></a></h2>
-<ul><li>List functions now return every record. <code><a href="../reference/ons_datasets.html">ons_datasets()</a></code> stopped at 60 datasets, <code><a href="../reference/ons_codelists.html">ons_codelists()</a></code> at 80 code lists and <code><a href="../reference/ons_codes.html">ons_codes()</a></code> at 20 codes, so valid ids and codes were rejected.</li>
+<ul><li><p>List functions now return every record. <code><a href="../reference/ons_datasets.html">ons_datasets()</a></code> stopped at 60 datasets, <code><a href="../reference/ons_codelists.html">ons_codelists()</a></code> at 80 code lists and <code><a href="../reference/ons_codes.html">ons_codes()</a></code> at 20 codes, so valid ids and codes were rejected.</p></li>
+<li><p><code>ons_dim_opts(limit = Inf)</code> and any <code>limit</code> above 1000 now return the options instead of failing with HTTP 400 Bad Request.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="onsr-101">onsr 1.0.1<a class="anchor" aria-label="anchor" href="#onsr-101"></a></h2><p class="text-muted">CRAN release: 2022-01-21</p>

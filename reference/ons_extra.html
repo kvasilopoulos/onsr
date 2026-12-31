@@ -85,7 +85,9 @@ becoming available.</p></dd>
 <dt id="arg-limit">limit<a class="anchor" aria-label="anchor" href="#arg-limit"></a></dt>
 <dd><p><code>[numeric(1): NULL]</code> Number of records to return. By default is <code>NULL</code>, which
 means that the defaults of the ONS API are used. You can set it to a number
-to request more (or less) records, and also to <code>Inf</code> to request all records.</p></dd>
+to request more (or less) records, and also to <code>Inf</code> to request all records.
+The API returns at most 1000 records per request, so a larger <code>limit</code> is
+read in pages.</p></dd>
 
 
 <dt id="arg-offset">offset<a class="anchor" aria-label="anchor" href="#arg-offset"></a></dt>

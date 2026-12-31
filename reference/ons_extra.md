@@ -49,7 +49,8 @@ ons_meta(id = NULL, edition = NULL, version = NULL)
   `[numeric(1): NULL]` Number of records to return. By default is
   `NULL`, which means that the defaults of the ONS API are used. You can
   set it to a number to request more (or less) records, and also to
-  `Inf` to request all records.
+  `Inf` to request all records. The API returns at most 1000 records per
+  request, so a larger `limit` is read in pages.
 
 - offset:
 
